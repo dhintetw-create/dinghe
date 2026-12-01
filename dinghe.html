@@ -51,6 +51,7 @@
 
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 88px; }
     body {
       margin: 0;
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif;
@@ -397,6 +398,61 @@
       font-size: 14px;
     }
 
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .product-card {
+      min-height: 320px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 16px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 8px 24px rgba(19, 39, 56, 0.06);
+    }
+    .product-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 6px;
+      background: #edf4f6;
+      color: var(--steel);
+      font-size: 20px;
+      font-weight: 900;
+    }
+    .product-card:nth-child(2) .product-icon { background: #f6f0e6; color: var(--amber); }
+    .product-card:nth-child(3) .product-icon { background: #eaf4ef; color: var(--green); }
+    .product-card:nth-child(4) .product-icon { background: #f4eeee; color: var(--danger); }
+    .product-card h3 {
+      margin: 0 0 8px;
+      color: var(--steel-dark);
+      font-size: 19px;
+      line-height: 1.28;
+    }
+    .product-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .product-meta {
+      display: block;
+      margin-top: 14px;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .product-card .btn {
+      width: 100%;
+      min-height: 40px;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+
     .sdg-layout {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
@@ -640,6 +696,111 @@
     }
     .form-status.is-visible { display: block; }
 
+    /* ---------- 招募職缺 ---------- */
+    .careers-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .careers-main { display: grid; gap: 18px; }
+    .job-card {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 8px 24px rgba(19, 39, 56, 0.06);
+    }
+    .job-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .job-name { margin: 0; font-size: 28px; color: var(--steel-dark); line-height: 1.2; }
+    .job-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .job-tag {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #edf4f6;
+      color: var(--steel);
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .job-tag.hot { background: #f6f0e6; color: var(--amber); }
+    .job-block { margin-top: 22px; }
+    .job-block h4 {
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      color: var(--steel-dark);
+    }
+    .job-block h4::before {
+      content: "";
+      width: 5px;
+      height: 20px;
+      border-radius: 3px;
+      background: var(--steel);
+    }
+    .job-block ul { margin: 0; padding-left: 20px; }
+    .job-block li { margin: 7px 0; font-size: 14px; color: var(--muted); }
+    .job-block li b { color: var(--ink); }
+    .job-salary {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      background: var(--steel-dark);
+      color: white;
+    }
+    .job-salary span { display: block; font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 800; }
+    .job-salary strong { display: block; margin-top: 4px; font-size: 24px; }
+    .job-salary em { font-style: normal; font-size: 13px; color: rgba(255,255,255,0.78); }
+    .careers-side { display: grid; gap: 18px; }
+    .careers-poster {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 8px 24px rgba(19, 39, 56, 0.06);
+    }
+    .careers-poster img {
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+      border-radius: 4px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 26px rgba(19, 39, 56, 0.12);
+    }
+    .careers-poster .btn { width: 100%; margin-top: 14px; }
+    .careers-form { padding: 30px; border: 1px solid var(--line); border-radius: var(--radius); background: white; box-shadow: var(--shadow); }
+    .careers-form h3 { margin: 0 0 10px; font-size: 22px; color: var(--steel-dark); }
+    .careers-form > p { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+    .file-hint { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+    input[type="file"] { padding: 9px 10px; background: white; font-size: 13px; }
+    .careers-note {
+      margin-top: 16px;
+      padding: 15px 17px;
+      border-radius: 6px;
+      background: #f4f7f9;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .careers-note b { color: var(--steel-dark); }
+    @media (max-width: 980px) {
+      .careers-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .job-card, .careers-form, .careers-poster { padding: 20px; }
+      .job-name { font-size: 23px; }
+      .job-salary strong { font-size: 20px; }
+    }
+
     footer {
       background: #111b24;
       color: rgba(255,255,255,0.7);
@@ -686,6 +847,9 @@
       .service-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .photo-band {
         grid-template-columns: 1fr 1fr;
         grid-auto-rows: 210px;
@@ -730,6 +894,7 @@
       .stat strong { font-size: 18px; }
       section { padding: 58px 0; }
       .service-grid,
+      .product-grid,
       .project-grid,
       .sdg-goals,
       .process,
@@ -763,9 +928,11 @@
       </a>
       <div class="nav-links" id="navLinks">
         <a href="#services" data-i18n="navServices">服務項目</a>
+        <a href="#products" data-i18n="navProducts">商品詢價</a>
         <a href="#projects" data-i18n="navProjects">工程實績</a>
         <a href="#sdgs" data-i18n="navSdgs">SDGs 永續</a>
         <a href="#process" data-i18n="navProcess">合作流程</a>
+        <a href="#careers" data-i18n="navCareers">招募職缺</a>
         <a href="#contact" data-i18n="navContact">聯絡我們</a>
       </div>
       <div class="nav-actions">
@@ -861,6 +1028,62 @@
             <img src="images/sand_control2.jpg" alt="Machine control cabinet wiring">
             <figcaption data-i18n="photoBand5">設備控制配線</figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="productsTitle">商品與客製品詢價</h2>
+          <p data-i18n="productsIntro">鼎禾目前以工業客製與詢價出貨為主，適合先確認規格、數量、現場需求與交期後再報價。</p>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-icon" aria-hidden="true">▣</div>
+            <div>
+              <h3 data-i18n="prod1Title">客製配電盤 / 控制箱</h3>
+              <p data-i18n="prod1Copy">依設備需求規劃盤體尺寸、元件配置、端子台、線槽與標示。</p>
+              <span class="product-meta" data-i18n="prod1Meta">適合：新機製作、設備追加控制</span>
+            </div>
+            <a class="btn btn-ghost" href="#contact" data-i18n="productCta">詢問規格</a>
+          </article>
+          <article class="product-card">
+            <div class="product-icon" aria-hidden="true">PLC</div>
+            <div>
+              <h3 data-i18n="prod2Title">PLC / HMI 控制套件</h3>
+              <p data-i18n="prod2Copy">控制器、人機、I/O、配線與基本程式，可依設備動作搭配。</p>
+              <span class="product-meta" data-i18n="prod2Meta">適合：小型自動化、設備改機</span>
+            </div>
+            <a class="btn btn-ghost" href="#contact" data-i18n="productCta">詢問規格</a>
+          </article>
+          <article class="product-card">
+            <div class="product-icon" aria-hidden="true">⛓</div>
+            <div>
+              <h3 data-i18n="prod3Title">客製線材 / 端子加工</h3>
+              <p data-i18n="prod3Copy">線長裁切、端子壓著、連接器組裝、號碼管與線材標示。</p>
+              <span class="product-meta" data-i18n="prod3Meta">適合：批量線材、設備線組</span>
+            </div>
+            <a class="btn btn-ghost" href="#contact" data-i18n="productCta">詢問規格</a>
+          </article>
+          <article class="product-card">
+            <div class="product-icon" aria-hidden="true">⚙</div>
+            <div>
+              <h3 data-i18n="prod4Title">實驗設備控制模組</h3>
+              <p data-i18n="prod4Copy">感測器、加熱、馬達、氣壓與安全迴路整合成可操作控制模組。</p>
+              <span class="product-meta" data-i18n="prod4Meta">適合：測試機、治具、實驗設備</span>
+            </div>
+            <a class="btn btn-ghost" href="#contact" data-i18n="productCta">詢問規格</a>
+          </article>
+          <article class="product-card">
+            <div class="product-icon" aria-hidden="true">🔧</div>
+            <div>
+              <h3 data-i18n="prod5Title">維修改機零件整合</h3>
+              <p data-i18n="prod5Copy">協助確認替換元件、改線、控制流程調整與現場測試需求。</p>
+              <span class="product-meta" data-i18n="prod5Meta">適合：舊機更新、故障改善</span>
+            </div>
+            <a class="btn btn-ghost" href="#contact" data-i18n="productCta">詢問規格</a>
+          </article>
         </div>
       </div>
     </section>
@@ -1056,6 +1279,123 @@
       </div>
     </section>
 
+    <section id="careers" class="alt">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="careersTitle">招募職缺</h2>
+          <p data-i18n="careersIntro">鼎禾在高雄岡山做配電盤、PLC 控制與自動化機台。我們重視能把圖畫成真的機器、也願意到現場把機器調到會跑的人。</p>
+        </div>
+        <div class="careers-layout">
+          <div class="careers-main">
+            <article class="job-card">
+              <div class="job-top">
+                <h3 class="job-name" data-i18n="job1Title">機械設計工程師</h3>
+                <div class="job-tags">
+                  <span class="job-tag hot" data-i18n="jobTagHot">急徵</span>
+                  <span class="job-tag" data-i18n="jobTagFull">全職</span>
+                  <span class="job-tag" data-i18n="jobTagCount">1~2 名</span>
+                  <span class="job-tag" data-i18n="jobTagPlace">高雄岡山</span>
+                </div>
+              </div>
+
+              <div class="job-block">
+                <h4 data-i18n="jobRespTitle">工作內容</h4>
+                <ul>
+                  <li data-i18n="jobResp1">承接客戶機台需求，進行機構設計與 3D 建模（SolidWorks／Inventor／Creo／CATIA）。</li>
+                  <li data-i18n="jobResp2">設計客製機構件、夾治具、輸送／取放與連動機構。</li>
+                  <li data-i18n="jobResp3">與電控團隊共同定義介面，參與機台組裝、試機與量產導入。</li>
+                  <li data-i18n="jobResp4">現場勘查、量測，改善既有機台結構與精度。</li>
+                  <li data-i18n="jobResp5">輸出機構圖、零件圖、BOM 與加工圖說。</li>
+                </ul>
+              </div>
+
+              <div class="job-block">
+                <h4 data-i18n="jobReqTitle">我們在找這樣的你</h4>
+                <ul>
+                  <li data-i18n="jobReq1">機械相關科系畢業，或具備同等實務經歷。</li>
+                  <li data-i18n="jobReq2">熟悉 3D 建模並有<b>實作作品</b>（應徵時請附作品集或建模檔案截圖）。</li>
+                  <li data-i18n="jobReq3">機構設計基本功扎實：<b>受力、精度、配合、標準件選型</b>。</li>
+                  <li data-i18n="jobReq4">能接受到工廠／客戶現場勘查與調試，國內外皆有機會。</li>
+                  <li data-i18n="jobReq5">有自動化機台、治具夾具或堆疊／上下料設備經驗者優先。</li>
+                </ul>
+              </div>
+
+              <div class="job-block">
+                <h4 data-i18n="jobPlusTitle">加分項</h4>
+                <ul>
+                  <li data-i18n="jobPlus1">熟悉 PLC 基礎（ladder、I/O 表），能直接與電控對話。</li>
+                  <li data-i18n="jobPlus2">熟悉 CNC／雷射／鈑金加工製程，能與廠商有效溝通。</li>
+                  <li data-i18n="jobPlus3">英文讀寫能力佳。</li>
+                  <li data-i18n="jobPlus4">具備半導體或電子產線設備（EFEM、上下料）經驗。</li>
+                </ul>
+              </div>
+
+              <div class="job-block">
+                <h4 data-i18n="jobBenefitTitle">待遇與福利</h4>
+                <ul>
+                  <li data-i18n="jobBenefit1">完整勞健保、勞退提繳。</li>
+                  <li data-i18n="jobBenefit2">年終獎金、教育訓練與外部課程補助。</li>
+                  <li data-i18n="jobBenefit3">在職进修の補助。</li>
+                  <li data-i18n="jobBenefit4">工程保險與定期健康檢查。</li>
+                  <li data-i18n="jobBenefit5">社員親睦会、旅行と祝日の福利。</li>
+                </ul>
+              </div>
+
+              <div class="job-salary">
+                <span data-i18n="jobSalaryLabel">薪資範圍</span>
+                <strong data-i18n="jobSalary">NT$ 35,000 ~ 55,000 / 月</strong>
+                <em data-i18n="jobSalaryNote">依經驗與能力面議，另有業績獎金。</em>
+              </div>
+            </article>
+          </div>
+
+          <aside class="careers-side">
+            <div class="careers-poster">
+              <img src="images/careers_poster.jpg" alt="鼎禾機電 機械設計工程師 徵才海報" data-i18n-alt="careersPosterAlt">
+              <a class="btn btn-ghost" href="images/careers-poster-a4.pdf" download data-i18n="careersPosterDl">下載徵才海報 PDF（A4）</a>
+            </div>
+
+            <form class="careers-form" action="https://formsubmit.co/dh.inte.tw@gmail.com" method="POST" enctype="multipart/form-data" accept-charset="UTF-8">
+              <input type="hidden" name="_subject" value="鼎禾網站應徵・機械設計工程師">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_captcha" value="false">
+              <input type="hidden" name="_next" value="https://dhintetw-create.github.io/dinghe/?sent=careers#careers">
+              <h3 data-i18n="applyTitle">線上應徵</h3>
+              <p data-i18n="applyIntro">填寫下方資料，鼎禾會依經歷與作品集安排面談。</p>
+              <div class="field">
+                <label for="applyName" data-i18n="formName">姓名</label>
+                <input id="applyName" name="name" autocomplete="name" required data-i18n-placeholder="formNamePh" placeholder="您的姓名">
+              </div>
+              <div class="field">
+                <label for="applyPhone" data-i18n="formPhone">電話</label>
+                <input id="applyPhone" name="phone" autocomplete="tel" required data-i18n-placeholder="formPhonePh" placeholder="方便聯絡的電話">
+              </div>
+              <div class="field">
+                <label for="applyEmail" data-i18n="formEmail">Email</label>
+                <input id="applyEmail" name="email" type="email" autocomplete="email" required data-i18n-placeholder="formEmailPh" placeholder="可收信的 Email">
+              </div>
+              <div class="field">
+                <label for="applyPortfolio" data-i18n="applyPortfolioLabel">作品集連結</label>
+                <input id="applyPortfolio" name="portfolio" data-i18n-placeholder="applyPortfolioPh" placeholder="Google Drive / Dropbox / 個人作品ページ">
+              </div>
+              <div class="field">
+                <label for="applyResume" data-i18n="applyResumeLabel">附上履歷與作品集</label>
+                <input id="applyResume" name="attachment" type="file" accept=".pdf,.zip,.jpg,.png,.dwg,.stp,.step,.sldprt">
+                <p class="file-hint" data-i18n="applyResumeHint">可上傳 PDF／ZIP／圖檔或 3D 檔案（SLDPRT／STP／STEP），檔案請勿超過 10MB。</p>
+              </div>
+              <div class="field">
+                <label for="applyMessage" data-i18n="applyMessageLabel">自我介紹與可到職時間</label>
+                <textarea id="applyMessage" name="message" data-i18n-placeholder="applyMessagePh" placeholder="簡介經歷、使用過的軟體、期望薪資與可到職日期"></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit" data-i18n="applySubmit">送出應徵資料</button>
+              <p class="form-status" data-form-status="careers" data-i18n="applySent">應徵資料已送出，鼎禾會盡快與您聯絡。</p>
+              <p class="careers-note" data-i18n="applyNote">也可以直接寄履歷到 <b>dh.inte.tw@gmail.com</b>，主旨請註明「應徵・機械設計工程師」。來電 <b>07-6213334</b> 或 LINE <b>@948swjri</b> 都可以。</p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <section id="contact">
       <div class="container contact-layout">
         <aside class="contact-panel">
@@ -1073,7 +1413,7 @@
           <input type="hidden" name="_subject" value="鼎禾網站詢問">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://dhintetw-create.github.io/dinghe/?sent=1#contact">
+          <input type="hidden" name="_next" value="https://dhintetw-create.github.io/dinghe/?sent=contact#contact">
           <div class="form-grid">
             <div class="field">
               <label for="name" data-i18n="formName">姓名 / 公司</label>
@@ -1097,7 +1437,7 @@
             <textarea id="message" name="message" data-i18n-placeholder="formMessagePh" placeholder="請簡述設備、數量、現場條件與希望交期"></textarea>
           </div>
           <button class="btn btn-primary" type="submit" data-i18n="formSubmit">送出詢問</button>
-          <p class="form-status" data-form-status data-i18n="formSent">詢問已送出，鼎禾會盡快回覆。</p>
+          <p class="form-status" data-form-status="contact" data-i18n="formSent">詢問已送出，鼎禾會盡快回覆。</p>
         </form>
       </div>
     </section>
@@ -1116,11 +1456,59 @@
         brand: "鼎禾機電整合有限公司",
         tagline: "配電盤・PLC・工業自動化",
         navServices: "服務項目",
+        navProducts: "商品詢價",
         navProjects: "工程實績",
         navSdgs: "SDGs 永續",
         navProcess: "合作流程",
         navContact: "聯絡我們",
         navCta: "立即諮詢",
+        navCareers: "招募職缺",
+        careersTitle: "招募職缺",
+        careersIntro: "鼎禾在高雄岡山做配電盤、PLC 控制與自動化機台。我們重視能把圖畫成真的機器、也願意到現場把機器調到會跑的人。",
+        job1Title: "機械設計工程師",
+        jobTagHot: "急徵",
+        jobTagFull: "全職",
+        jobTagCount: "1~2 名",
+        jobTagPlace: "高雄岡山",
+        jobRespTitle: "工作內容",
+        jobResp1: "承接客戶機台需求，進行機構設計與 3D 建模（SolidWorks／Inventor／Creo／CATIA）。",
+        jobResp2: "設計客製機構件、夾治具、輸送／取放與連動機構。",
+        jobResp3: "與電控團隊共同定義介面，參與機台組裝、試機與量產導入。",
+        jobResp4: "現場勘查、量測，改善既有機台結構與精度。",
+        jobResp5: "輸出機構圖、零件圖、BOM 與加工圖說。",
+        jobReqTitle: "我們在找這樣的你",
+        jobReq1: "機械相關科系畢業，或具備同等實務經歷。",
+        jobReq2: "熟悉 3D 建模並有實作作品（應徵時請附作品集或建模檔案截圖）。",
+        jobReq3: "機構設計基本功扎實：受力、精度、配合、標準件選型。",
+        jobReq4: "能接受到工廠／客戶現場勘查與調試，國內外皆有機會。",
+        jobReq5: "有自動化機台、治具夾具或堆疊／上下料設備經驗者優先。",
+        jobPlusTitle: "加分項",
+        jobPlus1: "熟悉 PLC 基礎（ladder、I/O 表），能直接與電控對話。",
+        jobPlus2: "熟悉 CNC／雷射／鈑金加工製程，能與廠商有效溝通。",
+        jobPlus3: "英文讀寫能力佳。",
+        jobPlus4: "具備半導體或電子產線設備（EFEM、上下料）經驗。",
+        jobBenefitTitle: "待遇與福利",
+        jobBenefit1: "完整勞健保、勞退提繳。",
+        jobBenefit2: "年終獎金、教育訓練與外部課程補助。",
+        jobBenefit3: "在职进修の補助。",
+        jobBenefit4: "工程保險與定期健康檢查。",
+        jobBenefit5: "社員親睦会、旅行と祝日の福利。",
+        jobSalaryLabel: "薪資範圍",
+        jobSalary: "NT$ 35,000 ~ 55,000 / 月",
+        jobSalaryNote: "依經驗與能力面議，另有業績獎金。",
+        careersPosterAlt: "鼎禾機電 機械設計工程師 徵才海報",
+        careersPosterDl: "下載徵才海報 PDF（A4）",
+        applyTitle: "線上應徵",
+        applyIntro: "填寫下方資料，鼎禾會依經歷與作品集安排面談。",
+        applyPortfolioLabel: "作品集連結",
+        applyPortfolioPh: "Google Drive / Dropbox / 個人作品ページ",
+        applyResumeLabel: "附上履歷與作品集",
+        applyResumeHint: "可上傳 PDF／ZIP／圖檔或 3D 檔案（SLDPRT／STP／STEP），檔案請勿超過 10MB。",
+        applyMessageLabel: "自我介紹與可到職時間",
+        applyMessagePh: "簡介經歷、使用過的軟體、期望薪資與可到職日期",
+        applySubmit: "送出應徵資料",
+        applySent: "應徵資料已送出，鼎禾會盡快與您聯絡。",
+        applyNote: "也可以直接寄履歷到 dh.inte.tw@gmail.com，主旨請註明「應徵・機械設計工程師」。來電 07-6213334 或 LINE @948swjri 都可以。",
         heroEyebrow: "Kaohsiung Industrial Automation",
         heroTitle: "專業機電整合，讓產線穩定前進。",
         heroCopy: "鼎禾機電整合有限公司深耕高雄岡山，承接配電盤設計、PLC 規劃、機台配線、線材製作與實驗設備製造，從現場需求到交機測試一起處理。",
@@ -1173,6 +1561,24 @@
         proj9Copy: "線長設定、裁切流程與操作介面配置。",
         proj10Title: "控制電路板",
         proj10Copy: "接點分配、端子連接與控制訊號整理。",
+        productsTitle: "商品與客製品詢價",
+        productsIntro: "鼎禾目前以工業客製與詢價出貨為主，適合先確認規格、數量、現場需求與交期後再報價。",
+        productCta: "詢問規格",
+        prod1Title: "客製配電盤 / 控制箱",
+        prod1Copy: "依設備需求規劃盤體尺寸、元件配置、端子台、線槽與標示。",
+        prod1Meta: "適合：新機製作、設備追加控制",
+        prod2Title: "PLC / HMI 控制套件",
+        prod2Copy: "控制器、人機、I/O、配線與基本程式，可依設備動作搭配。",
+        prod2Meta: "適合：小型自動化、設備改機",
+        prod3Title: "客製線材 / 端子加工",
+        prod3Copy: "線長裁切、端子壓著、連接器組裝、號碼管與線材標示。",
+        prod3Meta: "適合：批量線材、設備線組",
+        prod4Title: "實驗設備控制模組",
+        prod4Copy: "感測器、加熱、馬達、氣壓與安全迴路整合成可操作控制模組。",
+        prod4Meta: "適合：測試機、治具、實驗設備",
+        prod5Title: "維修改機零件整合",
+        prod5Copy: "協助確認替換元件、改線、控制流程調整與現場測試需求。",
+        prod5Meta: "適合：舊機更新、故障改善",
         sdgsTitle: "鼎禾與 SDGs 永續發展目標",
         sdgsIntro: "鼎禾把永續發展落在日常工程：用穩定控制、節能改善、標準化製作與設備延壽，協助工廠提升效率並減少浪費。",
         sdgsPanelTitle: "從工程現場支持永續生產",
@@ -1230,11 +1636,59 @@
         brand: "DingHe Integrated Electrical Co., Ltd.",
         tagline: "Control Panels, PLC, Industrial Automation",
         navServices: "Services",
+        navProducts: "Products",
         navProjects: "Projects",
         navSdgs: "SDGs",
         navProcess: "Process",
         navContact: "Contact",
         navCta: "Call Now",
+        navCareers: "Careers",
+        careersTitle: "Join DingHe",
+        careersIntro: "DingHe builds control panels, PLC systems and automation machines in Gangshan, Kaohsiung. We value people who can turn drawings into machines that actually run on the shop floor.",
+        job1Title: "Mechanical Design Engineer",
+        jobTagHot: "Urgent",
+        jobTagFull: "Full-time",
+        jobTagCount: "1-2 openings",
+        jobTagPlace: "Gangshan, Kaohsiung",
+        jobRespTitle: "Responsibilities",
+        jobResp1: "Take on customer machine requirements and deliver mechanism design and 3D modeling (SolidWorks / Inventor / Creo / CATIA).",
+        jobResp2: "Design custom mechanism parts, jigs and fixtures, conveying, pick-and-place and linkage mechanisms.",
+        jobResp3: "Define interfaces with the controls team and take part in assembly, commissioning and production ramp-up.",
+        jobResp4: "Site survey, measurement, and structural and precision improvement on existing machines.",
+        jobResp5: "Release assembly drawings, part drawings, BOMs and machining notes.",
+        jobReqTitle: "What we are looking for",
+        jobReq1: "Degree in mechanical engineering, mechanical design, mechatronics or equivalent hands-on experience.",
+        jobReq2: "Proficient in 3D modeling, with real work samples (please attach a portfolio or model screenshots).",
+        jobReq3: "Solid fundamentals in mechanism design: loads, tolerance, fits and standard component selection.",
+        jobReq4: "Willing to travel to factory and customer sites for survey and commissioning.",
+        jobReq5: "Experience with automation machines, jigs and fixtures, stackers or loaders is preferred.",
+        jobPlusTitle: "Nice to have",
+        jobPlus1: "Basic PLC knowledge (ladder, I/O lists) so you can talk to controls engineers directly.",
+        jobPlus2: "Understanding of CNC, laser cutting and sheet metal processes.",
+        jobPlus3: "Good English reading and writing.",
+        jobPlus4: "Background in semiconductor or electronics production equipment (EFEM, loaders).",
+        jobBenefitTitle: "Benefits",
+        jobBenefit1: "Full labor insurance and pension contributions.",
+        jobBenefit2: "Year-end bonus, on-the-job training and course subsidies.",
+        jobBenefit3: "Continuing education subsidy.",
+        jobBenefit4: "Engineer insurance and regular health checkups.",
+        jobBenefit5: "Team meals, trips and festival benefits.",
+        jobSalaryLabel: "Salary range",
+        jobSalary: "NT$ 35,000 - 55,000 / month",
+        jobSalaryNote: "Negotiable based on experience and ability, plus performance bonus.",
+        careersPosterAlt: "DingHe hiring poster for Mechanical Design Engineer",
+        careersPosterDl: "Download hiring poster (A4 PDF)",
+        applyTitle: "Apply online",
+        applyIntro: "Fill in the form below and DingHe will arrange an interview based on your experience and portfolio.",
+        applyPortfolioLabel: "Portfolio link",
+        applyPortfolioPh: "Google Drive / Dropbox / personal portfolio page",
+        applyResumeLabel: "Attach resume and portfolio",
+        applyResumeHint: "PDF, ZIP, images or 3D files (SLDPRT / STP / STEP) accepted, up to 10MB.",
+        applyMessageLabel: "About you and available start date",
+        applyMessagePh: "Brief experience, software used, expected salary and available start date",
+        applySubmit: "Send application",
+        applySent: "Application sent. DingHe will contact you shortly.",
+        applyNote: "You can also email your resume to dh.inte.tw@gmail.com with the subject 'Application - Mechanical Design Engineer'. Call 07-6213334 or LINE @948swjri as well.",
         heroEyebrow: "Kaohsiung Industrial Automation",
         heroTitle: "Electrical integration built for stable production.",
         heroCopy: "DingHe Integrated Electrical is based in Gangshan, Kaohsiung. We provide control panel design, PLC planning, machine wiring, wire harness assembly, and custom industrial equipment integration from site requirements to commissioning.",
@@ -1287,6 +1741,24 @@
         proj9Copy: "Wire length setup, cutting flow and operator interface layout.",
         proj10Title: "Control PCB Board",
         proj10Copy: "Contact distribution, terminal wiring and control signal organization.",
+        productsTitle: "Products & Custom Items",
+        productsIntro: "DingHe handles industrial custom work by inquiry. We confirm specifications, quantity, site needs and schedule before quoting.",
+        productCta: "Ask Specs",
+        prod1Title: "Custom Control Panels",
+        prod1Copy: "Panel size, component layout, terminals, wire ducting and labeling planned around the machine.",
+        prod1Meta: "For new machines and added controls",
+        prod2Title: "PLC / HMI Control Kits",
+        prod2Copy: "Controller, HMI, I/O, wiring and basic program matched to machine actions.",
+        prod2Meta: "For small automation and retrofits",
+        prod3Title: "Custom Harnesses",
+        prod3Copy: "Wire cutting, terminal crimping, connector assembly, numbering and labels.",
+        prod3Meta: "For batch wiring and machine harnesses",
+        prod4Title: "Lab Control Modules",
+        prod4Copy: "Sensors, heating, motors, pneumatics and safety circuits integrated into operable modules.",
+        prod4Meta: "For test machines, jigs and lab equipment",
+        prod5Title: "Repair & Retrofit Parts",
+        prod5Copy: "Replacement parts, rewiring, control flow adjustments and site testing support.",
+        prod5Meta: "For old machine updates and fault fixes",
         sdgsTitle: "DingHe and SDGs",
         sdgsIntro: "DingHe connects sustainability to everyday engineering through stable controls, energy-saving improvements, standardized wiring and longer equipment life.",
         sdgsPanelTitle: "Sustainable production from the shop floor",
@@ -1341,9 +1813,57 @@
         footerNote: "Industrial electrical integration from Kaohsiung, Taiwan."
       },
       ja: {
+        navCareers: "Careers",
+        careersTitle: "Join DingHe",
+        careersIntro: "DingHe builds control panels, PLC systems and automation machines in Gangshan, Kaohsiung. We value people who can turn drawings into machines that actually run on the shop floor.",
+        job1Title: "Mechanical Design Engineer",
+        jobTagHot: "Urgent",
+        jobTagFull: "Full-time",
+        jobTagCount: "1-2 openings",
+        jobTagPlace: "Gangshan, Kaohsiung",
+        jobRespTitle: "Responsibilities",
+        jobResp1: "Take on customer machine requirements and deliver mechanism design and 3D modeling (SolidWorks / Inventor / Creo / CATIA).",
+        jobResp2: "Design custom mechanism parts, jigs and fixtures, conveying, pick-and-place and linkage mechanisms.",
+        jobResp3: "Define interfaces with the controls team and take part in assembly, commissioning and production ramp-up.",
+        jobResp4: "Site survey, measurement, and structural and precision improvement on existing machines.",
+        jobResp5: "Release assembly drawings, part drawings, BOMs and machining notes.",
+        jobReqTitle: "What we are looking for",
+        jobReq1: "Degree in mechanical engineering, mechanical design, mechatronics or equivalent hands-on experience.",
+        jobReq2: "Proficient in 3D modeling, with real work samples (please attach a portfolio or model screenshots).",
+        jobReq3: "Solid fundamentals in mechanism design: loads, tolerance, fits and standard component selection.",
+        jobReq4: "Willing to travel to factory and customer sites for survey and commissioning.",
+        jobReq5: "Experience with automation machines, jigs and fixtures, stackers or loaders is preferred.",
+        jobPlusTitle: "Nice to have",
+        jobPlus1: "Basic PLC knowledge (ladder, I/O lists) so you can talk to controls engineers directly.",
+        jobPlus2: "Understanding of CNC, laser cutting and sheet metal processes.",
+        jobPlus3: "Good English reading and writing.",
+        jobPlus4: "Background in semiconductor or electronics production equipment (EFEM, loaders).",
+        jobBenefitTitle: "Benefits",
+        jobBenefit1: "Full labor insurance and pension contributions.",
+        jobBenefit2: "Year-end bonus, on-the-job training and course subsidies.",
+        jobBenefit3: "Continuing education subsidy.",
+        jobBenefit4: "Engineer insurance and regular health checkups.",
+        jobBenefit5: "Team meals, trips and festival benefits.",
+        jobSalaryLabel: "Salary range",
+        jobSalary: "NT$ 35,000 - 55,000 / month",
+        jobSalaryNote: "Negotiable based on experience and ability, plus performance bonus.",
+        careersPosterAlt: "DingHe hiring poster for Mechanical Design Engineer",
+        careersPosterDl: "Download hiring poster (A4 PDF)",
+        applyTitle: "Apply online",
+        applyIntro: "Fill in the form below and DingHe will arrange an interview based on your experience and portfolio.",
+        applyPortfolioLabel: "Portfolio link",
+        applyPortfolioPh: "Google Drive / Dropbox / personal portfolio page",
+        applyResumeLabel: "Attach resume and portfolio",
+        applyResumeHint: "PDF, ZIP, images or 3D files (SLDPRT / STP / STEP) accepted, up to 10MB.",
+        applyMessageLabel: "About you and available start date",
+        applyMessagePh: "Brief experience, software used, expected salary and available start date",
+        applySubmit: "Send application",
+        applySent: "Application sent. DingHe will contact you shortly.",
+        applyNote: "You can also email your resume to dh.inte.tw@gmail.com with the subject 'Application - Mechanical Design Engineer'. Call 07-6213334 or LINE @948swjri as well.",
         brand: "鼎禾機電整合有限公司",
         tagline: "配電盤・PLC・産業自動化",
         navServices: "サービス",
+        navProducts: "製品相談",
         navProjects: "実績",
         navSdgs: "SDGs",
         navProcess: "流れ",
@@ -1401,6 +1921,24 @@
         proj9Copy: "線長設定、裁断フロー、操作画面配置。",
         proj10Title: "制御基板",
         proj10Copy: "接点分配、端子接続、制御信号整理。",
+        productsTitle: "製品とカスタム品の相談",
+        productsIntro: "鼎禾は産業向けカスタム品を中心に、仕様、数量、現場条件、納期を確認してから見積します。",
+        productCta: "仕様を相談",
+        prod1Title: "カスタム制御盤",
+        prod1Copy: "設備に合わせて盤サイズ、部品配置、端子、配線ダクト、表示を計画します。",
+        prod1Meta: "新規設備、追加制御向け",
+        prod2Title: "PLC / HMI 制御キット",
+        prod2Copy: "制御器、HMI、I/O、配線、基本プログラムを設備動作に合わせます。",
+        prod2Meta: "小型自動化、設備改造向け",
+        prod3Title: "カスタムハーネス",
+        prod3Copy: "線材カット、端子圧着、コネクタ組立、番号表示とラベル対応。",
+        prod3Meta: "量産線材、設備ハーネス向け",
+        prod4Title: "実験設備制御モジュール",
+        prod4Copy: "センサー、加熱、モーター、空圧、安全回路を操作可能なモジュールに統合します。",
+        prod4Meta: "試験機、治具、実験設備向け",
+        prod5Title: "修理・改造部品統合",
+        prod5Copy: "交換部品、配線変更、制御手順の調整、現場試験を支援します。",
+        prod5Meta: "旧設備更新、故障改善向け",
         sdgsTitle: "鼎禾と SDGs",
         sdgsIntro: "鼎禾は安定制御、省エネ改善、標準化された配線、設備寿命の延長を通じて、工場の効率向上と廃棄削減を支援します。",
         sdgsPanelTitle: "現場から持続可能な生産を支える",
@@ -1461,6 +1999,7 @@
       brand: "DingHe Integrated Electrical Co., Ltd.",
       tagline: "제어반・PLC・산업 자동화",
       navServices: "서비스",
+      navProducts: "제품 문의",
       navProjects: "프로젝트",
       navProcess: "프로세스",
       navContact: "문의",
@@ -1515,6 +2054,24 @@
       proj9Copy: "와이어 길이 설정, 절단 흐름 및 조작 화면 구성.",
       proj10Title: "제어 PCB 보드",
       proj10Copy: "접점 분배, 단자 연결 및 제어 신호 정리.",
+      productsTitle: "제품 및 맞춤 제작 문의",
+      productsIntro: "DingHe는 산업용 맞춤 제작을 중심으로 사양, 수량, 현장 조건과 납기를 확인한 뒤 견적을 제공합니다.",
+      productCta: "사양 문의",
+      prod1Title: "맞춤 제어반 / 제어함",
+      prod1Copy: "설비 요구에 맞춰 판넬 크기, 부품 배치, 단자대, 배선 덕트와 라벨을 계획합니다.",
+      prod1Meta: "신규 설비, 추가 제어에 적합",
+      prod2Title: "PLC / HMI 제어 키트",
+      prod2Copy: "컨트롤러, HMI, I/O, 배선과 기본 프로그램을 설비 동작에 맞춥니다.",
+      prod2Meta: "소형 자동화, 설비 개조에 적합",
+      prod3Title: "맞춤 하네스 / 단자 가공",
+      prod3Copy: "와이어 절단, 단자 압착, 커넥터 조립, 번호 튜브와 라벨 작업.",
+      prod3Meta: "배치 와이어, 설비 하네스에 적합",
+      prod4Title: "실험 설비 제어 모듈",
+      prod4Copy: "센서, 히터, 모터, 공압과 안전 회로를 조작 가능한 모듈로 통합합니다.",
+      prod4Meta: "시험기, 지그, 실험 설비에 적합",
+      prod5Title: "수리 및 개조 부품 통합",
+      prod5Copy: "교체 부품 확인, 배선 변경, 제어 흐름 조정과 현장 테스트를 지원합니다.",
+      prod5Meta: "노후 설비 업데이트, 고장 개선에 적합",
       sdgsTitle: "DingHe와 SDGs",
       sdgsIntro: "DingHe는 안정적인 제어, 에너지 절감 개선, 표준화된 배선, 설비 수명 연장을 통해 공장 효율 향상과 낭비 감소를 지원합니다.",
       sdgsPanelTitle: "현장에서 지속 가능한 생산을 지원",
@@ -1572,6 +2129,7 @@
       brand: "DingHe Integrated Electrical Co., Ltd.",
       tagline: "Tủ điện・PLC・Tự động hóa công nghiệp",
       navServices: "Dịch vụ",
+      navProducts: "Sản phẩm",
       navProjects: "Dự án",
       navProcess: "Quy trình",
       navContact: "Liên hệ",
@@ -1626,6 +2184,24 @@
       proj9Copy: "Cài chiều dài dây, quy trình cắt và bố trí giao diện vận hành.",
       proj10Title: "Bo mạch PCB điều khiển",
       proj10Copy: "Phân phối tiếp điểm, kết nối terminal và sắp xếp tín hiệu điều khiển.",
+      productsTitle: "Sản phẩm và hàng tùy chỉnh",
+      productsIntro: "DingHe chủ yếu nhận hàng công nghiệp tùy chỉnh, xác nhận quy cách, số lượng, hiện trường và tiến độ trước khi báo giá.",
+      productCta: "Hỏi quy cách",
+      prod1Title: "Tủ điện / hộp điều khiển tùy chỉnh",
+      prod1Copy: "Lập kế hoạch kích thước tủ, bố trí linh kiện, terminal, máng dây và nhãn theo thiết bị.",
+      prod1Meta: "Phù hợp: máy mới, bổ sung điều khiển",
+      prod2Title: "Bộ điều khiển PLC / HMI",
+      prod2Copy: "Bộ điều khiển, HMI, I/O, dây và chương trình cơ bản theo hoạt động máy.",
+      prod2Meta: "Phù hợp: tự động hóa nhỏ, cải tạo thiết bị",
+      prod3Title: "Dây tùy chỉnh / ép terminal",
+      prod3Copy: "Cắt dây, ép cos, lắp đầu nối, đánh số và dán nhãn dây.",
+      prod3Meta: "Phù hợp: dây theo lô, bộ dây thiết bị",
+      prod4Title: "Module điều khiển thiết bị thử nghiệm",
+      prod4Copy: "Tích hợp cảm biến, gia nhiệt, motor, khí nén và mạch an toàn thành module vận hành.",
+      prod4Meta: "Phù hợp: máy thử, đồ gá, thiết bị thử nghiệm",
+      prod5Title: "Tích hợp linh kiện sửa chữa",
+      prod5Copy: "Hỗ trợ xác nhận linh kiện thay thế, sửa dây, điều chỉnh điều khiển và thử tại hiện trường.",
+      prod5Meta: "Phù hợp: nâng cấp máy cũ, cải thiện lỗi",
       sdgsTitle: "DingHe và SDGs",
       sdgsIntro: "DingHe đưa phát triển bền vững vào công việc kỹ thuật hằng ngày bằng điều khiển ổn định, tiết kiệm năng lượng, chuẩn hóa dây và kéo dài tuổi thọ thiết bị.",
       sdgsPanelTitle: "Hỗ trợ sản xuất bền vững từ hiện trường",
@@ -1683,6 +2259,7 @@
       brand: "DingHe Integrated Electrical Co., Ltd.",
       tagline: "ตู้ควบคุม・PLC・ระบบอัตโนมัติอุตสาหกรรม",
       navServices: "บริการ",
+      navProducts: "สินค้า",
       navProjects: "ผลงาน",
       navProcess: "ขั้นตอน",
       navContact: "ติดต่อ",
@@ -1737,6 +2314,24 @@
       proj9Copy: "ตั้งค่าความยาวสาย ขั้นตอนการตัด และหน้าจอการใช้งาน",
       proj10Title: "บอร์ด PCB ควบคุม",
       proj10Copy: "จัดจุดต่อ เทอร์มินัล และสัญญาณควบคุม",
+      productsTitle: "สินค้าและงานสั่งทำ",
+      productsIntro: "DingHe รับงานอุตสาหกรรมแบบสั่งทำเป็นหลัก โดยยืนยันสเปก จำนวน สภาพหน้างาน และกำหนดส่งก่อนเสนอราคา",
+      productCta: "สอบถามสเปก",
+      prod1Title: "ตู้ควบคุมสั่งทำ",
+      prod1Copy: "วางแผนขนาดตู้ อุปกรณ์ เทอร์มินัล รางสาย และป้ายตามความต้องการของเครื่อง",
+      prod1Meta: "เหมาะสำหรับเครื่องใหม่และเพิ่มระบบควบคุม",
+      prod2Title: "ชุดควบคุม PLC / HMI",
+      prod2Copy: "คอนโทรลเลอร์ HMI I/O สายไฟ และโปรแกรมพื้นฐานตามการทำงานของเครื่อง",
+      prod2Meta: "เหมาะสำหรับระบบอัตโนมัติขนาดเล็กและปรับปรุงเครื่อง",
+      prod3Title: "สายไฟสั่งทำ / งานเทอร์มินัล",
+      prod3Copy: "ตัดสาย ย้ำเทอร์มินัล ประกอบคอนเนคเตอร์ ใส่เบอร์สายและป้าย",
+      prod3Meta: "เหมาะสำหรับสายจำนวนมากและชุดสายเครื่องจักร",
+      prod4Title: "โมดูลควบคุมอุปกรณ์ทดลอง",
+      prod4Copy: "รวมเซนเซอร์ ฮีตเตอร์ มอเตอร์ ลม และวงจรความปลอดภัยเป็นโมดูลใช้งานได้",
+      prod4Meta: "เหมาะสำหรับเครื่องทดสอบ จิ๊ก และอุปกรณ์ทดลอง",
+      prod5Title: "อะไหล่ซ่อมและปรับปรุง",
+      prod5Copy: "ช่วยยืนยันอะไหล่ เปลี่ยนสาย ปรับขั้นตอนควบคุม และทดสอบหน้างาน",
+      prod5Meta: "เหมาะสำหรับอัปเดตเครื่องเก่าและแก้ปัญหา",
       sdgsTitle: "DingHe กับ SDGs",
       sdgsIntro: "DingHe เชื่อมโยงความยั่งยืนเข้ากับงานวิศวกรรมประจำวัน ผ่านการควบคุมที่เสถียร การประหยัดพลังงาน การทำสายแบบมาตรฐาน และการยืดอายุอุปกรณ์",
       sdgsPanelTitle: "สนับสนุนการผลิตที่ยั่งยืนจากหน้างาน",
@@ -1794,6 +2389,7 @@
       brand: "DingHe Integrated Electrical Co., Ltd.",
       tagline: "Tableros・PLC・Automatización industrial",
       navServices: "Servicios",
+      navProducts: "Productos",
       navProjects: "Proyectos",
       navProcess: "Proceso",
       navContact: "Contacto",
@@ -1848,6 +2444,24 @@
       proj9Copy: "Ajuste de longitud, flujo de corte y diseño de interfaz de operación.",
       proj10Title: "PCB de control",
       proj10Copy: "Distribución de contactos, conexión de terminales y orden de señales de control.",
+      productsTitle: "Productos y piezas a medida",
+      productsIntro: "DingHe trabaja principalmente por consulta industrial personalizada. Confirmamos especificaciones, cantidad, sitio y plazo antes de cotizar.",
+      productCta: "Consultar",
+      prod1Title: "Tableros / cajas de control",
+      prod1Copy: "Tamaño del tablero, componentes, terminales, canaletas y etiquetas según la máquina.",
+      prod1Meta: "Para máquinas nuevas y controles adicionales",
+      prod2Title: "Kits PLC / HMI",
+      prod2Copy: "Controlador, HMI, I/O, cableado y programa básico según acciones de la máquina.",
+      prod2Meta: "Para automatización pequeña y retrofit",
+      prod3Title: "Arneses / terminales",
+      prod3Copy: "Corte de cables, prensado, conectores, numeración y etiquetas.",
+      prod3Meta: "Para cableado por lote y arneses de máquina",
+      prod4Title: "Módulos de control de laboratorio",
+      prod4Copy: "Sensores, calefacción, motores, neumática y seguridad integrados en módulos operables.",
+      prod4Meta: "Para máquinas de prueba, jigs y equipos de laboratorio",
+      prod5Title: "Piezas de reparación y retrofit",
+      prod5Copy: "Repuestos, recableado, ajustes de control y apoyo de pruebas en sitio.",
+      prod5Meta: "Para actualizar máquinas antiguas y corregir fallas",
       sdgsTitle: "DingHe y los SDGs",
       sdgsIntro: "DingHe conecta la sostenibilidad con la ingeniería diaria mediante controles estables, ahorro de energía, cableado estandarizado y mayor vida útil de los equipos.",
       sdgsPanelTitle: "Producción sostenible desde el sitio de trabajo",
@@ -1912,6 +2526,10 @@
         const key = node.getAttribute("data-i18n");
         if (pack[key]) node.textContent = pack[key];
       });
+      document.querySelectorAll("[data-i18n-alt]").forEach((node) => {
+        const key = node.getAttribute("data-i18n-alt");
+        if (pack[key]) node.setAttribute("alt", pack[key]);
+      });
       document.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
         const key = node.getAttribute("data-i18n-placeholder");
         if (pack[key]) node.setAttribute("placeholder", pack[key]);
@@ -1936,9 +2554,11 @@
     applyLanguage(savedLanguage);
 
     const params = new URLSearchParams(window.location.search);
-    if (params.get("sent") === "1") {
-      const formStatus = document.querySelector("[data-form-status]");
-      if (formStatus) formStatus.classList.add("is-visible");
+    const sent = params.get("sent");
+    if (sent) {
+      document.querySelectorAll(`[data-form-status="${sent}"]`).forEach((node) => {
+        node.classList.add("is-visible");
+      });
     }
   </script>
 </body>
